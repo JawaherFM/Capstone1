@@ -60,14 +60,14 @@ public class MerchantStockController {
 
     // update
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateMerchantStock(@PathVariable String id, @RequestBody @Valid MerchantStock merchantStock,Errors errors){
+    public ResponseEntity<?> updateMerchantStock(@PathVariable String merchantStockId, @RequestBody @Valid MerchantStock merchantStock,Errors errors){
 
         if(errors.hasErrors()){
             String message = errors.getFieldError().getDefaultMessage();
             return ResponseEntity.status(400).body(message);
         }
 
-        boolean isUpdate = merchantStockService.updateMerchantStock(id,merchantStock);
+        boolean isUpdate = merchantStockService.updateMerchantStock(merchantStockId,merchantStock);
         if(isUpdate){
             return ResponseEntity.status(200).body(new ApiResponse("Merchant Stock Updated successfully"));
         }
@@ -78,9 +78,9 @@ public class MerchantStockController {
 
     // delete
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> deleteMerchantStock(@PathVariable String id){
+    public ResponseEntity<?> deleteMerchantStock(@PathVariable String merchantStockId){
 
-        boolean isDelete = merchantStockService.deleteMerchantStock(id);
+        boolean isDelete = merchantStockService.deleteMerchantStock(merchantStockId);
         if(isDelete){
             return ResponseEntity.status(200).body(new ApiResponse("Merchant Stock deleted successfully"));
         }

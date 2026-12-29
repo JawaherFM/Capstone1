@@ -25,14 +25,14 @@ public class ProductService {
 
         ArrayList<Category> categories = categoryService.getCategory();
 
-        for(Product p : productArrayList){
-            if(product.getId().equals(p.getId())){
+        for(Product productObject : productArrayList){
+            if(product.getId().equals(productObject.getId())){
                 return 2;
             }
         }
 
-        for(Category c : categories){
-            if(c.getId().equals(product.getCategoryId())){
+        for(Category categoryObject : categories){
+            if(categoryObject.getId().equals(product.getCategoryId())){
 
                 productArrayList.add(product);
                 return 1;
@@ -42,9 +42,9 @@ public class ProductService {
     }
 
     // update
-    public boolean updateProduct(String id , Product  product){
+    public boolean updateProduct(String productId , Product  product){
         for(int i = 0 ; i< productArrayList.size();i++){
-            if(productArrayList.get(i).getId().equals(id)){
+            if(productArrayList.get(i).getId().equals(productId)){
                 productArrayList.set(i,product);
                 return true;
             }
@@ -54,10 +54,10 @@ public class ProductService {
 
 
     // delete
-    public boolean deleteProduct(String id){
-        for(Product p : productArrayList){
-            if(p.getId().equals(id)){
-                productArrayList.remove(p);
+    public boolean deleteProduct(String productId){
+        for(Product productObject : productArrayList){
+            if(productObject.getId().equals(productId)){
+                productArrayList.remove(productObject);
                 return true;
             }
         }
@@ -67,19 +67,20 @@ public class ProductService {
 
 
     // endpoint to classification product in three type, etch type have their own price
-    public int ReturnProducts(String id, String productType,double originalPrice){
+    public int ReturnProducts(String productId, String productType,double originalPrice){
 
-        for(Product p : productArrayList){
-            if(p.getId().equals(id)){
+        for(Product productObject : productArrayList){
+            if(productObject.getId().equals(productId)){
+
                 if(productType.equalsIgnoreCase("New")){
-                    p.setProductType("New");
-                    p.setPrice(originalPrice);
+                    productObject.setProductType("New");
+                    productObject.setPrice(originalPrice);
                 }else if(productType.equalsIgnoreCase("Outlet")){
-                    p.setProductType("Outlet");
-                    p.setPrice( originalPrice - ( originalPrice * 0.2) );
+                    productObject.setProductType("Outlet");
+                    productObject.setPrice( originalPrice - ( originalPrice * 0.2) );
                 }else if(productType.equalsIgnoreCase("Used")){
-                    p.setProductType("Used");
-                    p.setPrice( originalPrice - ( originalPrice * 0.5) );
+                    productObject.setProductType("Used");
+                    productObject.setPrice( originalPrice - ( originalPrice * 0.5) );
                 }else{
                     return 2; // product type not correct
                 }
@@ -95,9 +96,9 @@ public class ProductService {
 
         ArrayList<Product> allProductByCategory = new ArrayList<>();
 
-        for(Product p : productArrayList){
-            if(p.getCategoryId().equals(categoryId)){
-                allProductByCategory.add(p);
+        for(Product productObject : productArrayList){
+            if(productObject.getCategoryId().equals(categoryId)){
+                allProductByCategory.add(productObject);
             }
         }
 

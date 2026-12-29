@@ -46,12 +46,12 @@ public class MerchantController {
 
     // update
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateMerchant(@PathVariable String id,@RequestBody @Valid Merchant merchant,Errors errors){
+    public ResponseEntity<?> updateMerchant(@PathVariable String merchantId,@RequestBody @Valid Merchant merchant,Errors errors){
         if(errors.hasErrors()){
             String message = errors.getFieldError().getDefaultMessage();
             return ResponseEntity.status(400).body(message);
         }
-        boolean isUpdate = merchantService.updateMerchant(id,merchant);
+        boolean isUpdate = merchantService.updateMerchant(merchantId,merchant);
         if(isUpdate){
             return ResponseEntity.status(200).body(new ApiResponse("Merchant Updated successfully"));
         }
@@ -61,8 +61,8 @@ public class MerchantController {
 
     // delete
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> deleteMerchant(@PathVariable String id){
-        boolean isDelete = merchantService.deleteMerchant(id);
+    public ResponseEntity<?> deleteMerchant(@PathVariable String merchantId){
+        boolean isDelete = merchantService.deleteMerchant(merchantId);
         if(isDelete){
             return ResponseEntity.status(200).body(new ApiResponse("Merchant deleted successfully"));
         }

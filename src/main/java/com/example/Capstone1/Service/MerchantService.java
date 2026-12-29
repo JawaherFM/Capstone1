@@ -13,6 +13,7 @@ public class MerchantService {
 
 
 
+
     // get
     public ArrayList<Merchant> getMerchant(){
         return merchantArrayList;
@@ -22,8 +23,8 @@ public class MerchantService {
     // add
     public boolean addMerchant(Merchant merchant){
 
-        for(Merchant m : merchantArrayList){
-            if(m.getId().equals(merchant.getId())){
+        for(Merchant merchantObject : merchantArrayList){
+            if(merchantObject.getId().equals(merchant.getId())){
                 return false;
             }
         }
@@ -34,9 +35,9 @@ public class MerchantService {
 
 
     // update
-    public boolean updateMerchant(String id, Merchant merchant){
+    public boolean updateMerchant(String merchantId, Merchant merchant){
         for ( int i = 0; i< merchantArrayList.size();i++){
-            if(merchantArrayList.get(i).getId().equals(id)){
+            if(merchantArrayList.get(i).getId().equals(merchantId)){
                 merchantArrayList.set(i,merchant);
                 return true;
             }
@@ -46,10 +47,10 @@ public class MerchantService {
 
 
     // delete
-    public boolean deleteMerchant(String id){
-        for(Merchant m : merchantArrayList){
-            if(m.getId().equals(id)){
-                merchantArrayList.remove(m);
+    public boolean deleteMerchant(String merchantId){
+        for(Merchant merchantObject : merchantArrayList){
+            if(merchantObject.getId().equals(merchantId)){
+                merchantArrayList.remove(merchantObject);
                 return true;
             }
         }

@@ -58,13 +58,13 @@ public class ProductController {
 
     // update
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateProduct(@PathVariable String id,@RequestBody @Valid Product product, Errors errors){
+    public ResponseEntity<?> updateProduct(@PathVariable String productId,@RequestBody @Valid Product product, Errors errors){
         if(errors.hasErrors()){
             String message = errors.getFieldError().getDefaultMessage();
             return ResponseEntity.status(400).body(message);
         }
 
-        boolean isUpdated = productService.updateProduct(id,product);
+        boolean isUpdated = productService.updateProduct(productId,product);
         if(isUpdated){
             return ResponseEntity.status(200).body(new ApiResponse("Product updated successfully"));
         }
@@ -74,8 +74,8 @@ public class ProductController {
 
     // delete
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> deleteProduct(@PathVariable String id){
-        boolean isDeleted = productService.deleteProduct(id);
+    public ResponseEntity<?> deleteProduct(@PathVariable String productId){
+        boolean isDeleted = productService.deleteProduct(productId);
         if(isDeleted){
             return ResponseEntity.status(200).body(new ApiResponse("Product deleted successfully"));
         }
@@ -85,9 +85,9 @@ public class ProductController {
 
 
     @PutMapping("/return-products/{id}/{productType}/{originalPrice}")
-    public ResponseEntity<?> ReturnProducts(@PathVariable String id, @PathVariable String productType, @PathVariable double originalPrice){
+    public ResponseEntity<?> ReturnProducts(@PathVariable String productId, @PathVariable String productType, @PathVariable double originalPrice){
 
-        int returnStatus = productService.ReturnProducts(id,productType,originalPrice);
+        int returnStatus = productService.ReturnProducts(productId,productType,originalPrice);
 
         switch (returnStatus){
             case 1 :

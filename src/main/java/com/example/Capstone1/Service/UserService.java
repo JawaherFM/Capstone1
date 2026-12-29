@@ -29,11 +29,11 @@ public class UserService {
     // add
     public int addUser(User user){
 
-        for(User u : userArrayList){
-            if(u.getId().equals(user.getId())){
+        for(User userObject : userArrayList){
+            if(userObject.getId().equals(user.getId())){
                 return 2; // user id already use
             }
-            if(u.getUsername().equals(user.getUsername())){
+            if(userObject.getUsername().equals(user.getUsername())){
                 return 3; // username already use
             }
 
@@ -43,9 +43,9 @@ public class UserService {
     }
 
     // update
-    public boolean updateUser(String id, User user){
+    public boolean updateUser(String userId, User user){
         for(int i = 0; i< userArrayList.size();i++){
-            if(userArrayList.get(i).getId().equals(id)){
+            if(userArrayList.get(i).getId().equals(userId)){
                 userArrayList.set(i,user);
                 return true;
             }
@@ -54,10 +54,10 @@ public class UserService {
     }
 
     // delete
-    public boolean deleteUser(String id ){
-        for(User u : userArrayList){
-            if(u.getId().equals(id)){
-                userArrayList.remove(u);
+    public boolean deleteUser(String userId ){
+        for(User userObject : userArrayList){
+            if(userObject.getId().equals(userId)){
+                userArrayList.remove(userObject);
                 return true;
             }
         }
@@ -66,27 +66,27 @@ public class UserService {
 
 
     // endpoint 12, user can buy a product directly
-    public int buyProduct(String id, String productId, String merchantId){
+    public int buyProduct(String userId, String productId, String merchantId){
 
         ArrayList<MerchantStock> merchantStocks = merchantStockService.getMerchantStock();
         ArrayList<Product> products = productService.getProduct();
 
-        for(User u : userArrayList){
-            if(u.getId().equals(id)){
+        for(User userObject : userArrayList){
+            if(userObject.getId().equals(userId)){
 
-                for(MerchantStock m : merchantStocks){
-                    if(  (m.getProductId().equals(productId)) && (m.getMerchantId().equals(merchantId))  ){
+                for(MerchantStock merchantStockObject : merchantStocks){
+                    if(  (merchantStockObject.getProductId().equals(productId)) && (merchantStockObject.getMerchantId().equals(merchantId))  ){
 
-                        if(m.getStock()<=0){
+                        if(merchantStockObject.getStock()<=0){
                             return 2; // stock is empty
                         }
 
-                        for(Product p : products){
-                            if(p.getId().equals(productId)){
-                                if(u.getBalance() >= p.getPrice()){
-                                    m.setStock(m.getStock() - 1); // reduce the stock
-                                    u.getCart().add(productId); // add product to user cart
-                                    u.setBalance(u.getBalance() - p.getPrice()); //
+                        for(Product productObject : products){
+                            if(productObject.getId().equals(productId)){
+                                if(userObject.getBalance() >= productObject.getPrice()){
+                                    merchantStockObject.setStock(merchantStockObject.getStock() - 1); // reduce the stock
+                                    userObject.getCart().add(productId); // add product to user cart
+                                    userObject.setBalance(userObject.getBalance() - productObject.getPrice()); //
                                     return 1; // successfully
                                 }else{
                                     return 3; // user balance less than product price
@@ -105,29 +105,29 @@ public class UserService {
 
 
     // 1. endpoints to Calculates the user loyalty points Based on the total of his cart (price / 6.0)
-    public int userPoints(String id) {
+    public int userPoints(String userId) {
 
         ArrayList<Product> products = productService.getProduct();
 
         double tempPoints = 0.0;
 
-        for (User u : userArrayList) {
-            if (u.getId().equals(id)) {
+        for (User userObject : userArrayList) {
+            if (userObject.getId().equals(userId)) {
 
-                if(u.getCart().isEmpty()){
+                if(userObject.getCart().isEmpty()){
                     return 2; // user cart is empty
                 }
 
-                for (int i = 0; i < u.getCart().size(); i++) {
+                for (int i = 0; i < userObject.getCart().size(); i++) {
 
-                    for (Product p : products) {
-                        if (p.getId().equals(u.getCart().get(i))) {
-                            tempPoints = tempPoints + (p.getPrice() / 6.0);
+                    for (Product productObject : products) {
+                        if (productObject.getId().equals(userObject.getCart().get(i))) {
+                            tempPoints = tempPoints + (productObject.getPrice() / 6.0);
                         }
                     }
                 }
 
-                u.setPoints((int)tempPoints);
+                userObject.setPoints((int)tempPoints);
                 return 1; // done successfully
             }
         }
@@ -138,18 +138,18 @@ public class UserService {
 
 
     // 2. endpoints to transfer user point into balance by (100 points = 1 $)
-    public int transferPointsIntoBalance(String id){
+    public int transferPointsIntoBalance(String userId){
 
-        for(User u : userArrayList){
-            if(u.getId().equals(id)){
+        for(User userObject : userArrayList){
+            if(userObject.getId().equals(userId)){
 
-                if(u.getPoints() >= 100){
+                if(userObject.getPoints() >= 100){
 
-                    int remainingPoints = u.getPoints() % 100;
-                    int bounceBalance = u.getPoints() / 100;
+                    int remainingPoints = userObject.getPoints() % 100;
+                    int bounceBalance = userObject.getPoints() / 100;
 
-                    u.setPoints(remainingPoints);
-                    u.setBalance(u.getBalance() + bounceBalance );
+                    userObject.setPoints(remainingPoints);
+                    userObject.setBalance(userObject.getBalance() + bounceBalance );
                     return 1; // done successfully
                 }else{
                     return 2; // points not enough to transfer
@@ -162,29 +162,29 @@ public class UserService {
 
 
     //3. endpoints to Calculates the user total cart price
-    public int userTotalCart(String id){
+    public int userTotalCart(String userId){
 
         ArrayList<Product> products = productService.getProduct();
 
         double tempTotal = 0;
 
-        for(User u : userArrayList){
-            if(u.getId().equals(id)){
+        for(User userObject : userArrayList){
+            if(userObject.getId().equals(userId)){
 
-                if(u.getCart().isEmpty()){
+                if(userObject.getCart().isEmpty()){
                     return 2; // user cart is empty
                 }
 
-                for(int i = 0; i< u.getCart().size();i++){
+                for(int i = 0; i< userObject.getCart().size();i++){
 
-                    for(Product p : products){
+                    for(Product productObject : products){
 
-                        if(p.getId().equals(u.getCart().get(i))){
-                            tempTotal = tempTotal + p.getPrice();
+                        if(productObject.getId().equals(userObject.getCart().get(i))){
+                            tempTotal = tempTotal + productObject.getPrice();
                         }
                     }
                 }
-                u.setTotalCart(tempTotal);
+                userObject.setTotalCart(tempTotal);
                 return 1; // done successfully
             }
         }
@@ -193,21 +193,21 @@ public class UserService {
 
 
     // 4. endpoints to share user cart with another user
-    public int shareCart(String id, String secondUserId){
+    public int shareCart(String userId, String secondUserId){
 
-        for(User u : userArrayList){
-            if(u.getId().equals(id)){
+        for(User firestUser : userArrayList){
+            if(firestUser.getId().equals(userId)){
 
-                for(User s : userArrayList){
-                    if(s.getId().equals(secondUserId)){
+                for(User secondUser : userArrayList){
+                    if(secondUser.getId().equals(secondUserId)){
 
-                        if( (u.getCart().isEmpty()) ) {
+                        if( (firestUser.getCart().isEmpty()) ) {
                             return 2; // user cart is empty
                         }
 
-                        for (int i =0;i<u.getCart().size();i++){
+                        for (int i =0;i<firestUser.getCart().size();i++){
 
-                            s.getCart().add(u.getCart().get(i));
+                            secondUser.getCart().add(firestUser.getCart().get(i));
                         }
                         return 1; // successfully shared cart
                     }
@@ -220,25 +220,25 @@ public class UserService {
 
 
     // 5. endpoint to set a coupon for user from Admin
-    public int setCoupon(String id, String role, String userId, String userCoupon ){
+    public int setCoupon(String adminId, String userId, String userCoupon ){
 
-        if(   !( role.equalsIgnoreCase("Admin") )  ){
-            return 2; // role not admin
-        }
+//        if(   !( role.equalsIgnoreCase("Admin") )  ){
+//            return 2; // role not admin
+//        }
 
-        for (User a: userArrayList){
-            if(  a.getId().equals(id)  ){
-                if(  a.getRole().equals(role)  ){
+        for (User userAdmin: userArrayList){
+            if(  userAdmin.getId().equals(adminId)  ){
+                if(  userAdmin.getRole().equals("Admin")  ){
 
-                    for(User u: userArrayList){
-                        if(u.getId().equals(userId)){
+                    for(User userObject: userArrayList){
+                        if(userObject.getId().equals(userId)){
 
-                            if( !(u.getDiscountCoupon().isEmpty()) ){
+                            if( !(userObject.getDiscountCoupon().isEmpty()) ){
 
                                 return 3; // user have coupon
                             }
 
-                            u.setDiscountCoupon(userCoupon);
+                            userObject.setDiscountCoupon(userCoupon);
                             return 1; // successfully set a coupon to user
                         }
                     }
@@ -253,23 +253,23 @@ public class UserService {
 
 
     // 6. endpoint to get a discount by coupon once
-    public int getDiscountByCoupon(String id,String coupon){
+    public int getDiscountByCoupon(String userId,String coupon){
 
-        for(User u : userArrayList){
-            if(u.getId().equals(id)){
+        for(User userObject : userArrayList){
+            if(userObject.getId().equals(userId)){
 
-                if(u.getDiscountCoupon().equals(coupon)){
+                if(userObject.getDiscountCoupon().equals(coupon)){
 
-                    if(u.isDiscountApply()){
+                    if(userObject.isDiscountApply()){
                         return 2; // discount it already apply
                     }
 
-                    if(u.getCart().isEmpty()){
+                    if(userObject.getCart().isEmpty()){
                         return 3; //  user cart is empty
                     }
 
-                    u.setTotalCart(u.getTotalCart() - (u.getTotalCart() * 0.1) );
-                    u.setDiscountApply(true);
+                    userObject.setTotalCart(userObject.getTotalCart() - (userObject.getTotalCart() * 0.1) );
+                    userObject.setDiscountApply(true);
                     return 1; // successfully
                 }
                 return 4;  // coupon not correct or not found

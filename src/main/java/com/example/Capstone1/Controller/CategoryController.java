@@ -46,13 +46,13 @@ public class CategoryController {
 
     // update
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateCategory(@PathVariable String id, @RequestBody @Valid Category category, Errors errors){
+    public ResponseEntity<?> updateCategory(@PathVariable String categoryId, @RequestBody @Valid Category category, Errors errors){
         if(errors.hasErrors()){
             String message = errors.getFieldError().getDefaultMessage();
             return ResponseEntity.status(400).body(message);
         }
 
-        boolean isUpdated = categoryService.updateCategory(id,category);
+        boolean isUpdated = categoryService.updateCategory(categoryId,category);
 
         if(isUpdated){
             return ResponseEntity.status(200).body(new ApiResponse("Category Updated successfully"));
@@ -63,8 +63,8 @@ public class CategoryController {
 
     // delete
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> deleteCategory(@PathVariable String id){
-        boolean isDelete = categoryService.deleteCategory(id);
+    public ResponseEntity<?> deleteCategory(@PathVariable String categoryId){
+        boolean isDelete = categoryService.deleteCategory(categoryId);
         if(isDelete){
             return ResponseEntity.status(200).body(new ApiResponse("Category Deleted successfully"));
         }

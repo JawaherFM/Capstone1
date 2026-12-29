@@ -23,8 +23,8 @@ public class CategoryService {
     // add
     public boolean addCategory(Category category){
 
-        for(Category c : categoryArrayList){
-            if(c.getId().equals(category.getId())){
+        for(Category categoryObject : categoryArrayList){
+            if(categoryObject.getId().equals(category.getId())){
                 return false;
             }
         }
@@ -34,9 +34,9 @@ public class CategoryService {
     }
 
     // update
-    public boolean updateCategory(String id, Category category){
+    public boolean updateCategory(String categoryId, Category category){
         for (int i = 0; i< categoryArrayList.size();i++){
-            if(categoryArrayList.get(i).getId().equals(id)){
+            if(categoryArrayList.get(i).getId().equals(categoryId)){
                 categoryArrayList.set(i,category);
                 return true;
             }
@@ -47,10 +47,10 @@ public class CategoryService {
 
 
     // delete
-    public boolean deleteCategory(String id){
-        for (Category c : categoryArrayList){
-            if(c.getId().equals(id)){
-                categoryArrayList.remove(c);
+    public boolean deleteCategory(String categoryId){
+        for (Category categoryObject : categoryArrayList){
+            if(categoryObject.getId().equals(categoryId)){
+                categoryArrayList.remove(categoryObject);
                 return true;
             }
         }

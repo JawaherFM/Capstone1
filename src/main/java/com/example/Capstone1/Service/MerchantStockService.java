@@ -31,8 +31,8 @@ public class MerchantStockService {
         ArrayList<Merchant> merchantArrayList = merchantService.getMerchant();
 
 
-        for(MerchantStock ms : merchantStockArrayList){
-            if(ms.getId().equalsIgnoreCase(merchantStock.getId())){
+        for(MerchantStock merchantStockObject : merchantStockArrayList){
+            if(merchantStockObject.getId().equalsIgnoreCase(merchantStock.getId())){
                 return 2; //
             }
         }
@@ -55,9 +55,9 @@ public class MerchantStockService {
     }
 
     // update
-    public boolean updateMerchantStock(String id, MerchantStock merchantStock) {
+    public boolean updateMerchantStock(String merchantStockId, MerchantStock merchantStock) {
         for (int i = 0; i < merchantStockArrayList.size(); i++) {
-            if (merchantStockArrayList.get(i).getId().equals(id)) {
+            if (merchantStockArrayList.get(i).getId().equals(merchantStockId)) {
                 merchantStockArrayList.set(i, merchantStock);
                 return true;
             }
@@ -66,10 +66,10 @@ public class MerchantStockService {
     }
 
     // delete
-    public boolean deleteMerchantStock(String id) {
-        for (MerchantStock m : merchantStockArrayList) {
-            if (m.getId().equals(id)) {
-                merchantStockArrayList.remove(m);
+    public boolean deleteMerchantStock(String merchantStockId) {
+        for (MerchantStock merchantStockObject : merchantStockArrayList) {
+            if (merchantStockObject.getId().equals(merchantStockId)) {
+                merchantStockArrayList.remove(merchantStockObject);
                 return true;
             }
         }
@@ -79,9 +79,9 @@ public class MerchantStockService {
     // endpoint number 11 , merchant can add more stocks of product
     public boolean addMoreStock(String productID, String merchantID, int amountOfStock) {
 
-        for (MerchantStock m : merchantStockArrayList) {
-            if ((m.getProductId().equals(productID)) && (m.getMerchantId().equals(merchantID))) {
-                m.setStock(m.getStock() + amountOfStock);
+        for (MerchantStock merchantStockObject : merchantStockArrayList) {
+            if ((merchantStockObject.getProductId().equals(productID)) && (merchantStockObject.getMerchantId().equals(merchantID))) {
+                merchantStockObject.setStock(merchantStockObject.getStock() + amountOfStock);
                 return true;
             }
         }

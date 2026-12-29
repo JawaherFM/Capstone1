@@ -57,13 +57,13 @@ public class UserController {
 
     // update
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateUser(@PathVariable String id,@RequestBody @Valid User user,Errors errors){
+    public ResponseEntity<?> updateUser(@PathVariable String userId,@RequestBody @Valid User user,Errors errors){
         if(errors.hasErrors()){
             String message = errors.getFieldError().getDefaultMessage();
             return ResponseEntity.status(400).body(message);
         }
 
-        boolean isUpdate = userService.updateUser(id,user);
+        boolean isUpdate = userService.updateUser(userId,user);
         if(isUpdate){
             return ResponseEntity.status(200).body(new ApiResponse("User updated successfully"));
         }
@@ -72,8 +72,8 @@ public class UserController {
 
     // delete
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> deleteUser(@PathVariable String id){
-        boolean isDelete = userService.deleteUser(id);
+    public ResponseEntity<?> deleteUser(@PathVariable String userId){
+        boolean isDelete = userService.deleteUser(userId);
         if(isDelete){
             return ResponseEntity.status(200).body(new ApiResponse("User Deleted successfully"));
         }
@@ -83,9 +83,9 @@ public class UserController {
 
 
     @PutMapping("/user-buy-product/{id}/{productId}/{merchantId}")
-    public ResponseEntity<?> buyProduct(@PathVariable String id, @PathVariable String productId, @PathVariable String merchantId){
+    public ResponseEntity<?> buyProduct(@PathVariable String userId, @PathVariable String productId, @PathVariable String merchantId){
 
-        int userByProduct =  userService.buyProduct(id,productId,merchantId);
+        int userByProduct =  userService.buyProduct(userId,productId,merchantId);
         switch (userByProduct){
             case 1:
                 return ResponseEntity.status(200).body(new ApiResponse("User successfully bought a product"));
@@ -110,9 +110,9 @@ public class UserController {
 
 
     @PutMapping("/user-points/{id}")
-    public ResponseEntity<?> userPoints(@PathVariable String id){
+    public ResponseEntity<?> userPoints(@PathVariable String userId){
 
-        int checkUserPoints  = userService.userPoints(id);
+        int checkUserPoints  = userService.userPoints(userId);
 
         switch (checkUserPoints){
 
@@ -133,9 +133,9 @@ public class UserController {
 
 
     @PutMapping("/transfer-points-into-balance/{id}")
-    public ResponseEntity<?> transferPointsIntoBalance(@PathVariable String id){
+    public ResponseEntity<?> transferPointsIntoBalance(@PathVariable String userId){
 
-        int transferPoints  = userService.transferPointsIntoBalance(id);
+        int transferPoints  = userService.transferPointsIntoBalance(userId);
 
         switch (transferPoints){
 
@@ -156,9 +156,9 @@ public class UserController {
 
 
     @PutMapping("/user-total-cart/{id}")
-    public ResponseEntity<?> userTotalCart(@PathVariable String id){
+    public ResponseEntity<?> userTotalCart(@PathVariable String userId){
 
-        int checkUserTotal  = userService.userTotalCart(id);
+        int checkUserTotal  = userService.userTotalCart(userId);
 
         switch (checkUserTotal){
 
@@ -179,9 +179,9 @@ public class UserController {
 
 
     @PutMapping("/user-share-cart/{id}/{secondUserId}")
-    public ResponseEntity<?> shareCart(@PathVariable String id, @PathVariable String secondUserId){
+    public ResponseEntity<?> shareCart(@PathVariable String userId, @PathVariable String secondUserId){
 
-        int checkShareCart = userService.shareCart(id,secondUserId);
+        int checkShareCart = userService.shareCart(userId,secondUserId);
 
         switch (checkShareCart){
             case 1:
@@ -204,9 +204,9 @@ public class UserController {
 
 
     @PutMapping("/set-coupon-to-user/{adminId}/{role}/{userId}/{userCoupon}")
-    public ResponseEntity<?> setCoupon( @PathVariable String adminId, @PathVariable String role,@PathVariable String userId, @PathVariable String userCoupon ){
+    public ResponseEntity<?> setCoupon( @PathVariable String adminId,@PathVariable String userId, @PathVariable String userCoupon ){
 
-        int checkValid = userService.setCoupon(adminId,role,userId,userCoupon);
+        int checkValid = userService.setCoupon(adminId,userId,userCoupon);
 
         switch (checkValid){
             case 1:
@@ -236,9 +236,9 @@ public class UserController {
 
 
     @PutMapping("/get-discount-by-coupon/{id}/{coupon}")
-    public ResponseEntity<?> getDiscountByCoupon(@PathVariable String id, @PathVariable String coupon){
+    public ResponseEntity<?> getDiscountByCoupon(@PathVariable String userId, @PathVariable String coupon){
 
-        int discount = userService.getDiscountByCoupon(id, coupon);
+        int discount = userService.getDiscountByCoupon(userId, coupon);
 
         switch (discount){
             case 1 :

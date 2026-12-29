@@ -12,8 +12,6 @@ public class MerchantService {
     ArrayList<Merchant> merchantArrayList = new ArrayList<>();
 
 
-
-
     // get
     public ArrayList<Merchant> getMerchant(){
         return merchantArrayList;

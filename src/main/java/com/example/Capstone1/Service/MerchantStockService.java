@@ -76,6 +76,7 @@ public class MerchantStockService {
         return false;
     }
 
+
     // endpoint number 11 , merchant can add more stocks of product
     public boolean addMoreStock(String productID, String merchantID, int amountOfStock) {
 
